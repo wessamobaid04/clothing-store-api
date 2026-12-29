@@ -1,0 +1,544 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+header nav ul {
+    list-style-type: none;
+    display: flex;
+}
+
+header nav ul li {
+    margin-left: 20px;
+}
+
+header nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    color: #444242;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.hero .btn {
+    background-color: #ff6347;
+    color: #fff;
+    padding: 10px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 5px;
+}
+
+.hero .btn:hover {
+    background-color: #ff4500;
+}
+/* General Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+    background-color: #222;
+    color: white;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: white;
+    margin: 0 0.5rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 3rem;
+    background-color: #fff;
+    margin-bottom: 2rem;
+}
+
+.cta-btn {
+    padding: 0.5rem 1rem;
+    background-color: #e67e22;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+.featured-products {
+    padding: 2rem;
+    background-color: white;
+    margin: 2rem auto;
+    border-radius: 8px;
+}
+
+.product-grid {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.product-card {
+    background: #f9f9f9;
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+}
+/* Add animations */
+.cta-btn, .checkout-btn, .add-to-cart-btn {
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+.cta-btn:hover, .checkout-btn:hover, .add-to-cart-btn:hover {
+    background-color: #d35400;
+    transform: scale(1.1);
+}
+
+/* Fade-in animation for product cards */
+.product-card {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Add hover effect animation to buttons */
+.hover-animation {
+    animation: hoverScale 0.2s ease;
+}
+
+@keyframes hoverScale {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.1);
+    }
+}
+@media (max-width: 768px) {
+    header nav ul {
+        flex-direction: column; 
+    }
+
+    .product {
+        width: 100%; 
+    }
+}
+
+.promotions  {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.promotions h2 {
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.promotion-item {
+    background-color: #100f0f;
+    text-align:center;
+    padding: 20px;
+    margin: 50px 60px;
+    max-lines: 20px;
+    border-radius: 8px;
+
+}
+
+
+.promotion-item h3 {
+    font-size: 24px;
+    color: #333;
+}
+
+.promotion-item p {
+    font-size: 16px;
+}
+
+#shop {
+    padding: 60px 20px;
+    background-color: #f9f9f9;
+}
+
+#shop h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.categories {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.category { 
+    background-color: #100f0f;
+    padding: 8px;
+    height: 450px;
+    margin: 0%;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.category img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.category h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.category p {
+    font-size: 16px;
+    color: #777;
+}
+
+.reviews {
+    background-color: #fff;
+    padding: 40px 20px;
+}
+
+.reviews h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.review-item {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+}
+
+.review-item h3 {
+    font-size: 20px;
+    color: #333;
+}
+
+.review-item p {
+    font-size: 16px;
+}
+
+.locations {
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+.locations h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.location-item {
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #f4f4f4;
+    border-radius: 8px;
+}
+
+.location-item h3 {
+    font-size: 24px;
+}
+
+.location-item p {
+    font-size: 16px;
+    color: #777;
+}
+
+.social-media {
+    background-color: #333;
+    color: #fff;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.social-media a {
+    color: #fff;
+    font-size: 18px;
+    text-decoration: none;
+    margin: 0 15px;
+}
+
+.social-media a:hover {
+    color: #ff6347;
+}
+
+#cart {
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+#cart h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+#cart table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+#cart table th, #cart table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+#cart table th {
+    background-color: #f4f4f4;
+}
+
+#cart .btn {
+    background-color: #ff6347;
+    color: #fff;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 5px;
+    display: inline-block;
+}
+
+#cart .btn:hover {
+    background-color: #ff4500;
+}
+
+#account {
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+}
+
+#account h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+.account-actions {
+    text-align: center;
+}
+
+.account-actions .btn {
+    background-color: #ff6347;
+    color: #fff;
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 18px;
+    border-radius: 5px;
+    margin: 0 10px;
+}
+
+.account-actions .btn:hover {
+    background-color: #ff4500;
+}
+.hero img{
+    width: 100%;
+    height: 250px;
+    max-width: 1100px; 
+    margin-bottom: 0px; 
+}
+
+form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+form input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+}
+
+form button {
+    background-color: #ff6347;
+    color: #fff;
+    padding: 12px 20px;
+    font-size: 18px;
+    border-radius: 5px;
+    width: 100%;
+}
+
+form button:hover {
+    background-color: #ff4500;
+}
+
+footer {
+    background-color: #333;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+}
+/* تنسيقات عامة */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+header {
+    background-color: #333;
+    color: #fff;
+    padding: 10px 0;
+}
+
+header nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+header nav ul li {
+    margin: 0 15px;
+}
+
+header nav ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+}
+
+header nav ul li a:hover {
+    text-decoration: underline;
+}
+
+/* تنسيق الأقسام */
+section {
+    padding: 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #555;
+}
+
+/* تنسيقات المنتجات */
+.products {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.product {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 250px;
+}
+
+.product:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.product img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.product h3 {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.product p {
+    font-size: 1rem;
+    color: #777;
+}
+
+/* تنسيق الهوامش */
+@media (max-width: 768px) {
+    header nav ul {
+        flex-direction: column;
+    }
+
+    .products {
+        flex-direction: column;
+        gap: 15px;
+    }
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Logout</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="D.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="Register.html">Register</a></li>
+                <li><a href="order.html">Orders</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="#" id="logout">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="logout-section">
+        <h2>Logout</h2>
+        <p>Are you sure you want to log out?</p>
+        <button id="confirm-logout" class="btn">Yes, Log Out</button>
+        <button id="cancel-logout" class="btn">Cancel</button>
+    </section>
+
+    <footer>
+        <p>© 2024 Fashion Clothing Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.getElementById("confirm-logout").addEventListener("click", function() {
+            // Clear user data from local storage
+            localStorage.removeItem("token");
+            localStorage.removeItem("user_id");
+            alert("You have been logged out.");
+            window.location.href = "login.html"; // Redirect to login page
+        });
+
+        document.getElementById("cancel-logout").addEventListener("click", function() {
+            window.location.href = "D.html"; // Redirect to home page
+        });
+    </script>
+</body>
+</html>

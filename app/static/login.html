@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Login</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="D.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="Register.html">Register</a></li>
+                <li><a href="order.html">Orders</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li> <!-- Logout link -->
+            </ul>
+        </nav>
+    </header>  
+
+    <section id="login">
+        <h2>Log In</h2>
+        <form id="loginForm">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <button type="submit" class="btn">Log In</button>
+        </form>
+    </section>
+
+    <footer>
+        <p> All rights reserved &copy; 2024</p>
+    </footer>
+
+    <script>
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+    event.preventDefault();
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch('http://localhost:8000/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
+    });
+
+    if (response.ok) {
+        const data = await response.json();
+        localStorage.setItem("token", data.access_token); // Store token
+        localStorage.setItem("user_id", data.user_id); // Store user ID
+        alert("Login successful!");
+        window.location.href = "D.html"; // Redirect to home
+    } else {
+        alert("Login failed! Please check your credentials.");
+    }
+});    </script>
+</body>
+</html>

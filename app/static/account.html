@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>account</title>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="D.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="order.html">Orders</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li> <!-- Logout link -->
+            </ul>
+        </nav>
+    
+     </header>  
+    
+    <section id="account">
+        <h2>Account</h2>
+        <div class="account-actions">
+            <a href="Register.html" class="btn">Register</a>
+            <a href="#" class="btn">Log In</a>
+        </div>
+    </section>
+
+    <section id="login">
+        <h2>Log In</h2>
+        <form id="loginForm">
+            <label for="email">E-mail:</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            
+            <button type="submit" class="btn">Log In</button>
+        </form>
+    </section>
+
+    <footer>
+        <p> All rights reserved &copy; 2024</p>
+        <div class="social-media">
+            <a href="#">facebook</a>
+            <a href="#">twitter</a>
+            <a href="#">instagram</a>
+        </div>
+    </footer>
+
+    <!-- Adding the JavaScript below -->
+    <script>
+        // Validate the login form before submission
+        document.getElementById("loginForm").addEventListener("submit", function(event) {
+            event.preventDefault(); // Prevent form submission to validate first
+
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+
+            // Basic validation checks
+            if (email === "" || password === "") {
+                alert("Please fill out both email and password.");
+                return;
+            }
+
+            // Add any additional validation or processing here, e.g., check if the email is in the correct format
+            if (!validateEmail(email)) {
+                alert("Please enter a valid email address.");
+                return;
+            }
+
+            // Simulate a successful login
+            alert("Login successful!");
+
+            // You can proceed with form submission or further actions here
+            // e.g., form.submit(); to submit the form or redirect to another page
+        });
+
+        // Function to validate email format
+        function validateEmail(email) {
+            const regex = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,6}$/;
+            return regex.test(email);
+        }
+    </script>
+</body>
+</html>

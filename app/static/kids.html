@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Kids' Collection</title>
+</head>
+<body>
+<header>
+    <nav>
+        <ul>
+            <li><a href="D.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="account.html">Account</a></li>
+            <li><a href="Register.html">Register</a></li>
+            <li><a href="order.html">Orders</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="logout.html" id="logout">Logout</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section id="kids-collection">
+    <h2>Kids' Collection</h2>
+    <div id="product-list">
+        <!-- Dynamic product items will be added here -->
+    </div>
+</section>
+
+<script>
+async function fetchKidsProducts() {
+    try {
+        const response = await fetch('http://localhost:8000/products/category/children');
+        const products = await response.json();
+        displayProducts(products);
+    } catch (error) {
+        console.error('Error fetching kids products:', error);
+    }
+}
+
+function displayProducts(products) {
+    const productListContainer = document.getElementById('product-list');
+    productListContainer.innerHTML = ''; // Clear existing products
+
+    products.forEach(product => {
+        const productElement = document.createElement('div');
+        productElement.classList.add('product');
+        productElement.innerHTML = `
+            <a href="product.html?id=${product.id}">
+                <img src="${product.pic}" alt="${product.name}">
+                <h4>${product.name}</h4>
+                <p>${product.description}</p>
+                <p>$${product.price}</p>
+            </a>
+            <button class="btn add-to-cart" data-id="${product.id}">Add to Cart</button>
+        `;
+        productListContainer.appendChild(productElement);
+    });
+
+    // Attach event listeners for the "Add to Cart" buttons
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+        button.addEventListener('click', function() {
+            const productId = this.getAttribute('data-id');
+            addToCart(productId);
+        });
+    });
+}
+
+fetchKidsProducts(); // Fetch kids' products on page load
+</script>
+</body>
+</html>

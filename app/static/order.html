@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders - E-Commerce</title>
+    <style>
+        /* Reset styles */
+        body, h1, h3, p, ul, li {
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #007BFF;
+            padding: 1rem;
+            color: #fff;
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+        nav a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: bold;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        main {
+            padding: 2rem;
+        }
+        .orders {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .order-item {
+            border-bottom: 1px solid #ccc;
+            padding: 1rem 0;
+        }
+        .order-item:last-child {
+            border-bottom: none;
+        }
+        .order-item h3 {
+            color: #007BFF;
+            margin-bottom: 0.5rem;
+        }
+        .order-details {
+            margin-top: 1rem;
+            padding-left: 1rem;
+            background-color: #f0f8ff;
+            border-left: 4px solid #007BFF;
+        }
+        .toggle-details {
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: #007BFF;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .toggle-details:hover {
+            background-color: #0056b3;
+        }
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            background-color: #333;
+            color: #fff;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="D.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="Register.html">Register</a></li>
+                <li><a href="order.html">Orders</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li> <!-- Logout link -->
+            </ul>
+        </nav>
+    </header>  
+    <main>
+        <section class="orders">
+            <h1>Your Orders</h1>
+            <div class="order-item">
+                <h3>Order #12345</h3>
+                <p>Items: 3</p>
+                <p>Total: $89.97</p>
+                <button class="toggle-details">Show Details</button>
+                <div class="order-details" style="display: none;">
+                    <p>Item 1: Product A - $29.99</p>
+                    <p>Item 2: Product B - $29.99</p>
+                    <p>Item 3: Product C - $29.99</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 E-Shop. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript for toggling order details
+        document.querySelectorAll('.toggle-details').forEach(button => {
+            button.addEventListener('click', () => {
+                const details = button.nextElementSibling;
+                if (details.style.display === 'none') {
+                    details.style.display = 'block';
+                    button.textContent = 'Hide Details';
+                } else {
+                    details.style.display = 'none';
+                    button.textContent = 'Show Details';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

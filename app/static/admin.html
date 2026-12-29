@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <header>
+        <h1>Admin Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="D.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="account.html">Account</a></li>
+                <li><a href="Register.html">Register</a></li>
+                <li><a href="order.html">Orders</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="logout.html" id="logout">Logout</a></li> <!-- Logout link -->
+            </ul>
+        </nav>
+    </header>
+
+        <h3>Update User</h3>
+        <form id="updateUser Form" onsubmit="updateUser (event)">
+            <input type="text" id="updateUser Id" placeholder="User  ID" required>
+            <input type="text" id="updateUsername" placeholder="New Username">
+            <input type="text" id="updatePhoneNumber" placeholder="New Phone Number">
+            <input type="email" id="updateEmail" placeholder="New Email">
+            <input type="text" id="updateAddress" placeholder="New Address">
+            <button type="submit">Update User</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Product Management</h2>
+        <button onclick="fetchProducts()">Get Products</button>
+        <div id="product-list"></div>
+
+        <h3>Create Product</h3>
+        <form id="createProductForm" onsubmit="createProduct(event)">
+            <input type="text" id="productName" placeholder="Product Name" required>
+            <input type="number" id="productPrice" placeholder="Price" required>
+            <input type="text" id="productDescription" placeholder="Description" required>
+            <input type="text" id="productCategory" placeholder="Category (man, woman, children)" required>
+            <input type="text" id="productType" placeholder="Type (tops, bottoms, accessories)" required>
+            <input type="text" id="productSize" placeholder="Sizes (comma separated)" required>
+            <input type="text" id="productColor" placeholder="Colors (comma separated)" required>
+            <input type="text" id="productPic" placeholder="Image URL" required>
+            <button type="submit">Create Product</button>
+        </form>
+
+        <h3>Update Product</h3>
+        <form id="updateProductForm" onsubmit="updateProduct(event)">
+            <input type="text" id="updateProductId" placeholder="Product ID" required>
+            <input type="text" id="updateProductName" placeholder="New Product Name">
+            <input type="number" id="updateProductPrice" placeholder="New Price">
+            <input type="text" id="updateProductDescription" placeholder="New Description">
+            <button type="submit">Update Product</button>
+        </form>
+    </section>
+
+ 
+    <section>
+        <h2>Order Management</h2>
+        <button onclick="fetchOrders()">Get Orders</button>
+        <div id="order-list"></div>
+
+        <h3>Create Order</h3>
+        <form id="createOrderForm" onsubmit="createOrder(event)">
+            <input type="text" id="orderUser Id" placeholder="User  ID" required>
+            <input type="text" id="orderItems" placeholder="Items (JSON format)" required>
+            <button type="submit">Create Order</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2024 Fashion Clothing Store. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Check if the user is logged in
+        if (!localStorage.getItem("token")) {
+            alert("You must be logged in to access this page.");
+            window.location.href = "login.html"; // Redirect to login page
+        }
+
+        const API_URL = 'http://localhost:8000'; // Adjust this to your backend URL
+
+        // Function to fetch users
+        async function fetchUsers() {
+            const response = await fetch(`${API_URL}/admin/users`);
+            if (response.ok) {
+                const users = await response.json();
+                displayUsers(users);
+            } else {
+                alert("Failed to fetch users.");
+            }
+        }
+
+        function displayUsers(users) {
+            const usersContainer = document.getElementById('user-list');
+            usersContainer.innerHTML = ''; // Clear existing users
+
+            users.forEach(user => {
+                const userElement = document.createElement('div');
+                userElement.innerHTML = `
+                    <p>User ID: ${user.id} - Email: ${user.email}</p>
+                    <button class="delete" data-id="${user.id}">Delete</button>
+                `;
+                usersContainer.appendChild(userElement);
+            });
+
+            // Attach event listeners for delete buttons
+            document.querySelectorAll('.delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    const userId = this.getAttribute('data-id');
+                    deleteUser (userId);
+                });
+            });
+        }
+
+        async function deleteUser (userId) {
+            const response = await fetch(`${API_URL}/admin/users/${userId}`, {
+                method: 'DELETE'
+            });
+
+            if (response.ok) {
+                alert("User  deleted successfully.");
+                fetchUsers(); // Refresh user list
+            } else {
+                alert("Failed to delete user.");
+            }
+        }
+
+        // Function to create a new user
+        async function createUser (event) {
+            event.preventDefault();
+            const username = document.getElementById('newUsername').value;
+            const phoneNumber = document.getElementById('newPhoneNumber').value;
+            const email = document.getElementById('newEmail').value;
+            const address = document.getElementById('newAddress').value;
+            const password = document.getElementById('newPassword').value;
+
+            const response = await fetch(`${API_URL}/admin/users`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, phoneNumber, email, address, password }),
+            });
+
+            if (response.ok) {
+                alert('User  created successfully!');
+                fetchUsers(); // Refresh the user list
+            } else {
+                alert('Failed to create user.');
+            }
+        }
+
+        // Function to update user details
+        async function updateUser (event) {
+            event.preventDefault();
+            const userId = document.getElementById('updateUser  Id').value;
+            const username = document.getElementById('updateUsername').value;
+            const phoneNumber = document.getElementById('updatePhoneNumber').value;
+            const email = document.getElementById('updateEmail').value;
+            const address = document.getElementById('updateAddress').value;
+
+            const response = await fetch(`${API_URL}/admin/users/${userId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ username, phoneNumber, email, address }),
+            });
+
+            if (response.ok) {
+                alert('User  updated successfully!');
+                fetchUsers(); // Refresh the user list
+            } else {
+                alert('Failed to update user.');
+            }
+        }
+
+        // Function to fetch products
+        async function fetchProducts() {
+            const response = await fetch(`${API_URL}/products/`);
+            if (response.ok) {
+                const products = await response.json();
+                const productList = document.getElementById('product-list');
+                productList.innerHTML = JSON.stringify(products, null, 2);
+            } else {
+                alert("Failed to fetch products .");
+            }
+        }
+
+        // Function to create a new product
+        async function createProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('productName').value;
+            const price = document.getElementById('productPrice').value;
+            const description = document.getElementById('productDescription').value;
+            const category = document.getElementById('productCategory').value;
+            const type = document.getElementById('productType').value;
+            const size = document.getElementById('productSize').value.split(',');
+            const color = document.getElementById('productColor').value.split(',');
+            const pic = document.getElementById('productPic').value;
+
+            const response = await fetch(`${API_URL}/products/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, category, type, price, description, size, color, pic }),
+            });
+
+            if (response.ok) {
+                alert('Product created successfully!');
+                fetchProducts(); // Refresh the product list
+            } else {
+                alert('Failed to create product.');
+            }
+        }
+
+        // Function to update product details
+        async function updateProduct(event) {
+            event.preventDefault();
+            const productId = document.getElementById('updateProductId').value;
+            const name = document.getElementById('updateProductName').value;
+            const price = document.getElementById('updateProductPrice').value;
+            const description = document.getElementById('updateProductDescription').value;
+
+            const response = await fetch(`${API_URL}/products/${productId}`, {
+                method: 'PUT',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ name, price, description }),
+            });
+
+            if (response.ok) {
+                alert('Product updated successfully!');
+                fetchProducts(); // Refresh the product list
+            } else {
+                alert('Failed to update product.');
+            }
+        }
+
+        // Function to fetch orders
+        async function fetchOrders() {
+            const response = await fetch(`${API_URL}/orders/`);
+            if (response.ok) {
+                const orders = await response.json();
+                const orderList = document.getElementById('order-list');
+                orderList.innerHTML = JSON.stringify(orders, null, 2);
+            } else {
+                alert("Failed to fetch orders.");
+            }
+        }
+
+        // Function to create a new order
+        async function createOrder(event) {
+            event.preventDefault();
+            const userId = document.getElementById('orderUser  Id').value;
+            const items = document.getElementById('orderItems').value;
+
+            const response = await fetch(`${API_URL}/orders/`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ user_id: userId, items: JSON.parse(items) }),
+            });
+
+            if (response.ok) {
+                alert('Order created successfully!');
+                fetchOrders(); // Refresh the order list
+            } else {
+                alert('Failed to create order.');
+            }
+        }
+    </script>
+</body>
+</html>
